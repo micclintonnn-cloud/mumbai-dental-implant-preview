@@ -4,8 +4,11 @@ const path = require("path");
 
 const PORT = Number(process.env.PORT) || 5000;
 const PUBLIC_DIR = path.join(__dirname, "public");
-const DATA_FILE = path.join(__dirname, "data", "appointments.json");
-const SEED_APPOINTMENTS = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+const SEED_FILE = path.join(__dirname, "data", "appointments.json");
+const DATA_FILE = process.env.VERCEL
+  ? path.join("/tmp", "appointments.json")
+  : SEED_FILE;
+const SEED_APPOINTMENTS = JSON.parse(fs.readFileSync(SEED_FILE, "utf8"));
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -21,11 +24,12 @@ const ALLOWED_STATUSES = new Set(["Pending", "Confirmed", "Completed", "Cancelle
 
 function readAppointments() {
   try {
-    const raw = fs.readFileSync(DATA_FILE, "utf8");
+    const targetFile = fs.existsSync(DATA_FILE) ? DATA_FILE : SEED_FILE;
+    const raw = fs.readFileSync(targetFile, "utf8");
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return [];
+    return SEED_APPOINTMENTS;
   }
 }
 
@@ -86,7 +90,7 @@ function serveStatic(reqPath, res) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-const server = http.createServer(async (req, res) => {
+async function requestHandler(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const pathname = url.pathname;
 
@@ -189,8 +193,14 @@ const server = http.createServer(async (req, res) => {
   }
 
   return serveStatic(pathname, res);
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`Mumbai Dental Implant Centre Pitch & Portal running at http://localhost:${PORT}`);
-});
+const server = http.createServer(requestHandler);
+
+if (require.main === module && !process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Mumbai Dental Implant Centre Pitch & Portal running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = requestHandler;
