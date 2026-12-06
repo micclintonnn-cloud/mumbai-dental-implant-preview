@@ -1,0 +1,50 @@
+[
+  {
+    "id": "APT-1001",
+    "name": "Rajesh Sawant",
+    "phone": "98204 51209",
+    "treatment": "Dental Implants",
+    "preferredDate": "2026-12-06",
+    "timeSlot": "11:00 AM",
+    "notes": "Missing lower molar, wants painless implant consult",
+    "status": "Confirmed",
+    "source": "Website Form",
+    "createdAt": "2026-12-05T09:15:00.000Z"
+  },
+  {
+    "id": "APT-1002",
+    "name": "Meera Deshmukh",
+    "phone": "98192 77340",
+    "treatment": "Gum / CO2 Laser Treatment",
+    "preferredDate": "2026-12-06",
+    "timeSlot": "04:30 PM",
+    "notes": "Gum bleeding and sensitivity consultation",
+    "status": "Pending",
+    "source": "Website Form",
+    "createdAt": "2026-12-05T11:40:00.000Z"
+  },
+  {
+    "id": "APT-1003",
+    "name": "Vikram Patwardhan",
+    "phone": "99208 31045",
+    "treatment": "Full Mouth Rehabilitation",
+    "preferredDate": "2026-12-07",
+    "timeSlot": "12:00 PM",
+    "notes": "Referred from Chembur East, prefers Dr. Nilesh Jadhav",
+    "status": "Pending",
+    "source": "Website Form",
+    "createdAt": "2026-12-05T12:20:00.000Z"
+  },
+  {
+    "id": "APT-1004",
+    "name": "Ananya Iyer",
+    "phone": "98211 64092",
+    "treatment": "Smile Correction / Orthodontics",
+    "preferredDate": "2026-12-05",
+    "timeSlot": "05:30 PM",
+    "notes": "Aligner & smile design enquiry",
+    "status": "Completed",
+    "source": "Walk-In",
+    "createdAt": "2026-12-04T14:10:00.000Z"
+  }
+]
